@@ -47,3 +47,10 @@ Colors, fonts, radii and shadows are defined once in the inline `tailwind.config
 - `font-heading` → Inter, `font-body` → Manrope
 
 Note: Tailwind loads via the Play CDN for zero-config simplicity. For a larger production deployment you can switch to a Tailwind build step — the class names stay identical.
+
+## Deployment
+
+The site auto-deploys to **GitHub Pages** on every push to `main` (workflow: `.github/workflows/deploy.yml`).
+
+- Live URL: https://rosalam0728.github.io/mywebpage/
+- First-time setup: if the workflow fails because Pages isn't enabled, go to the repo on GitHub → *Settings → Pages → Build and deployment → Source* and pick **GitHub Actions**, then re-run the workflow.

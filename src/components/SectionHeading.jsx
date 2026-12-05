@@ -1,31 +1,20 @@
 import Reveal from './Reveal.jsx';
 
 /**
- * Consistent section header: eyebrow pill, title and description.
+ * Consistent section header, ChronoTask-style: small blue eyebrow,
+ * large light-weight title and muted description.
  */
-export default function SectionHeading({ eyebrow, title, description, dark = false }) {
+export default function SectionHeading({ eyebrow, title, description }) {
   return (
-    <Reveal className="flex flex-col items-center gap-4 text-center">
-      <span
-        className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] ${
-          dark ? 'bg-white/10 text-lagoon-soft' : 'bg-lagoon/15 text-ink'
-        }`}
-      >
+    <Reveal className="flex flex-col items-center gap-3 text-center">
+      <span className="text-xs font-bold uppercase tracking-[0.22em] text-brand">
         {eyebrow}
       </span>
-      <h2
-        className={`font-heading text-3xl font-bold leading-tight sm:text-4xl lg:text-[2.75rem] ${
-          dark ? 'text-mist' : 'text-ink'
-        }`}
-      >
+      <h2 className="font-heading text-3xl font-medium tracking-tight text-ink sm:text-4xl lg:text-5xl">
         {title}
       </h2>
       {description && (
-        <p
-          className={`max-w-2xl text-base leading-relaxed sm:text-lg ${
-            dark ? 'text-mist/75' : 'text-ink/70'
-          }`}
-        >
+        <p className="max-w-2xl text-base leading-relaxed text-gray-500 sm:text-lg">
           {description}
         </p>
       )}

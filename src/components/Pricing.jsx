@@ -43,73 +43,48 @@ const PLANS = [
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="scroll-mt-24 bg-sand-light/60 py-20 sm:py-24 lg:py-28">
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+    <section id="pricing" className="scroll-mt-24 py-20 sm:py-24 lg:py-28">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Pricing · 學費"
           title="簡單透明的收費"
           description="由單堂體驗到個人化訓練，按你的節奏選擇；所有方案均可在報名前預約免費 15 分鐘諮詢。"
         />
 
-        <div className="mt-12 grid items-stretch gap-6 lg:grid-cols-3 lg:gap-8">
+        <div className="mt-12 grid items-stretch gap-5 lg:grid-cols-3 lg:gap-6">
           {PLANS.map((plan, index) => (
             <Reveal key={plan.name} delay={index * 120} className="h-full">
               <article
-                className={`relative flex h-full flex-col rounded-4xl border p-8 transition-all duration-300 hover:-translate-y-1.5 ${
+                className={`relative flex h-full flex-col rounded-2xl border bg-white p-8 transition-all duration-300 hover:-translate-y-1.5 ${
                   plan.featured
-                    ? 'border-transparent bg-ink text-mist shadow-soft ring-2 ring-lagoon'
-                    : 'border-ink/5 bg-white shadow-soft'
+                    ? 'border-brand shadow-soft ring-2 ring-brand'
+                    : 'border-gray-200 shadow-card'
                 }`}
               >
                 {plan.featured && (
-                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-lagoon px-4 py-1 text-xs font-bold text-ink shadow-soft">
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-brand px-3.5 py-1 text-xs font-bold text-white shadow-soft">
                     最多學員選擇
                   </span>
                 )}
 
-                <h3 className="font-heading text-lg font-bold">
+                <h3 className="font-heading text-lg font-medium tracking-tight text-ink">
                   {plan.name}
-                  <span
-                    className={`ml-2 align-middle text-xs font-semibold uppercase tracking-[0.18em] ${
-                      plan.featured ? 'text-lagoon-soft' : 'text-ink/45'
-                    }`}
-                  >
+                  <span className="ml-2 align-middle text-xs font-semibold uppercase tracking-[0.18em] text-gray-400">
                     {plan.en}
                   </span>
                 </h3>
 
-                <p
-                  className={`mt-2 text-sm leading-relaxed ${
-                    plan.featured ? 'text-mist/70' : 'text-ink/60'
-                  }`}
-                >
-                  {plan.desc}
-                </p>
+                <p className="mt-2 text-sm leading-relaxed text-gray-500">{plan.desc}</p>
 
                 <p className="mt-5 font-heading">
-                  <span className="text-4xl font-extrabold">{plan.price}</span>
-                  <span
-                    className={`ml-1.5 text-sm font-semibold ${
-                      plan.featured ? 'text-mist/60' : 'text-ink/50'
-                    }`}
-                  >
-                    {plan.unit}
-                  </span>
+                  <span className="text-4xl font-medium tracking-tight text-ink">{plan.price}</span>
+                  <span className="ml-1.5 text-sm font-semibold text-gray-400">{plan.unit}</span>
                 </p>
 
                 <ul className="mt-6 flex-1 space-y-3">
                   {plan.features.map((feature) => (
-                    <li
-                      key={feature}
-                      className={`flex items-start gap-2.5 text-sm ${
-                        plan.featured ? 'text-mist/85' : 'text-ink/75'
-                      }`}
-                    >
-                      <span
-                        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
-                          plan.featured ? 'bg-lagoon/20 text-lagoon' : 'bg-ink/5 text-ink'
-                        }`}
-                      >
+                    <li key={feature} className="flex items-start gap-2.5 text-sm text-gray-600">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand">
                         <CheckIcon className="h-3 w-3" />
                       </span>
                       {feature}
@@ -130,7 +105,7 @@ export default function Pricing() {
         </div>
 
         <Reveal delay={200}>
-          <p className="mt-8 text-center text-sm text-ink/55">
+          <p className="mt-8 text-center text-sm text-gray-400">
             所有新學員均可預約免費 15 分鐘諮詢 · 課堂可於 7 天前免費改期
           </p>
         </Reveal>

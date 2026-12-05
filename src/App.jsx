@@ -11,10 +11,10 @@ import Footer from './components/Footer.jsx';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-mist font-body text-ink">
+    <div className="min-h-screen bg-canvas font-body text-ink">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-5 focus:py-2.5 focus:font-semibold focus:text-mist"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-ink focus:px-5 focus:py-2.5 focus:font-semibold focus:text-white"
       >
         跳至主要內容
       </a>

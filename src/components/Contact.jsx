@@ -22,7 +22,7 @@ const CONTACT_ROWS = [
 const INITIAL_FORM = { name: '', email: '', course: COURSE_OPTIONS[0], message: '' };
 
 const fieldClasses =
-  'mt-1.5 w-full rounded-2xl border border-ink/10 bg-white px-4 py-3 text-sm text-ink placeholder:text-ink/35 transition duration-200 focus:border-lagoon focus:outline-none focus:ring-2 focus:ring-lagoon/40';
+  'mt-1.5 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-ink placeholder:text-gray-400 transition duration-200 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25';
 
 export default function Contact() {
   const [form, setForm] = useState(INITIAL_FORM);
@@ -42,25 +42,28 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative scroll-mt-24 overflow-hidden bg-sand-light py-20 sm:py-24 lg:py-28">
+    <section
+      id="contact"
+      className="relative scroll-mt-24 overflow-hidden py-20 sm:py-24 lg:py-28"
+    >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-24 top-24 h-80 w-80 rounded-full bg-lagoon/20 blur-3xl" />
-        <div className="absolute -right-24 bottom-10 h-80 w-80 rounded-full bg-sand/40 blur-3xl" />
+        <div className="absolute -left-24 top-24 h-80 w-80 rounded-full bg-brand/10 blur-3xl" />
+        <div className="absolute -right-24 bottom-10 h-80 w-80 rounded-full bg-gray-300/40 blur-3xl" />
       </div>
 
-      <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+      <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Registration · 報名"
           title="預約你的第一課"
           description="填寫下方表格，我們會於 1–2 個工作天內聯絡你，安排體驗課時間或解答課程疑問。"
         />
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+        <div className="mt-12 grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
           {/* Contact info */}
           <Reveal>
-            <div className="flex h-full flex-col rounded-4xl bg-ink p-8 text-mist shadow-soft sm:p-10">
-              <h3 className="font-heading text-xl font-bold">聯絡我們</h3>
-              <p className="mt-3 text-sm leading-relaxed text-mist/70">
+            <div className="flex h-full flex-col rounded-2xl border border-gray-200 bg-[#F7F8FA] p-8 shadow-card sm:p-10">
+              <h3 className="font-heading text-xl font-medium tracking-tight text-ink">聯絡我們</h3>
+              <p className="mt-3 text-sm leading-relaxed text-gray-500">
                 有疑問想先聊聊？歡迎電郵或親臨教室 — 我們很樂意為你規劃最合適的聖樂學習路線。
               </p>
 
@@ -69,14 +72,14 @@ export default function Contact() {
                   const Icon = row.icon;
                   const content = (
                     <>
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-lagoon-soft">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-white text-brand shadow-card">
                         <Icon className="h-5 w-5" />
                       </span>
                       <span>
-                        <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-mist/50">
+                        <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-gray-400">
                           {row.label}
                         </span>
-                        <span className="mt-0.5 block text-sm font-semibold text-mist">
+                        <span className="mt-0.5 block text-sm font-semibold text-ink">
                           {row.value}
                         </span>
                       </span>
@@ -87,7 +90,7 @@ export default function Contact() {
                       {row.href ? (
                         <a
                           href={row.href}
-                          className="flex items-center gap-4 transition-colors hover:text-lagoon-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lagoon"
+                          className="flex items-center gap-4 transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                         >
                           {content}
                         </a>
@@ -99,20 +102,20 @@ export default function Contact() {
                 })}
               </ul>
 
-              <div className="mt-10 border-t border-white/10 pt-8">
-                <p className="text-sm leading-relaxed text-mist/70">
+              <div className="mt-10 border-t border-gray-200 pt-8">
+                <p className="text-sm leading-relaxed text-gray-500">
                   “To help people love music and learn music.”
                   <br />
-                  愛上聖樂的你，值得更好的歌聲。
+                  <span className="font-semibold text-ink">愛上聖樂的你，值得更好的歌聲。</span>
                 </p>
                 <Button
                   href={YT_URL}
-                  variant="outline-light"
+                  variant="outline"
                   className="mt-6"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <YoutubeIcon className="h-5 w-5" />
+                  <YoutubeIcon className="h-5 w-5 text-brand" />
                   到 YouTube 認識 GISM
                 </Button>
               </div>
@@ -123,15 +126,17 @@ export default function Contact() {
           <Reveal delay={120}>
             <div
               aria-live="polite"
-              className="rounded-4xl border border-ink/5 bg-white/80 p-6 shadow-soft backdrop-blur-md sm:p-8"
+              className="rounded-2xl border border-gray-200 bg-white p-6 shadow-soft sm:p-8"
             >
               {submitted ? (
                 <div className="flex h-full min-h-[24rem] flex-col items-center justify-center text-center">
-                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-lagoon/20 text-ink">
+                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-brand text-white">
                     <CheckIcon className="h-8 w-8" />
                   </span>
-                  <h3 className="mt-6 font-heading text-2xl font-bold text-ink">報名成功！</h3>
-                  <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink/65">
+                  <h3 className="mt-6 font-heading text-2xl font-medium tracking-tight text-ink">
+                    報名成功！
+                  </h3>
+                  <p className="mt-3 max-w-sm text-sm leading-relaxed text-gray-500">
                     {form.name || '同學'}，我們已收到你的申請，會於 1–2
                     個工作天內以電郵聯絡你，安排體驗課時間。
                   </p>
@@ -142,14 +147,16 @@ export default function Contact() {
               ) : (
                 <form onSubmit={handleSubmit} noValidate={false}>
                   <div className="flex items-center justify-between">
-                    <h3 className="font-heading text-xl font-bold text-ink">報名表格</h3>
-                    <span className="text-xs text-ink/45">標有 * 為必填</span>
+                    <h3 className="font-heading text-xl font-medium tracking-tight text-ink">
+                      報名表格
+                    </h3>
+                    <span className="text-xs text-gray-400">標有 * 為必填</span>
                   </div>
 
                   <div className="mt-6 grid gap-5 sm:grid-cols-2">
                     <div>
                       <label htmlFor="name" className="block text-sm font-semibold text-ink">
-                        姓名 <span className="text-lagoon-dark">*</span>
+                        姓名 <span className="text-brand">*</span>
                       </label>
                       <input
                         id="name"
@@ -165,7 +172,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <label htmlFor="email" className="block text-sm font-semibold text-ink">
-                        電郵 <span className="text-lagoon-dark">*</span>
+                        電郵 <span className="text-brand">*</span>
                       </label>
                       <input
                         id="email"
@@ -183,7 +190,7 @@ export default function Contact() {
 
                   <div className="mt-5">
                     <label htmlFor="course" className="block text-sm font-semibold text-ink">
-                      有興趣的課程 <span className="text-lagoon-dark">*</span>
+                      有興趣的課程 <span className="text-brand">*</span>
                     </label>
                     <select
                       id="course"
@@ -219,7 +226,7 @@ export default function Contact() {
                   <Button type="submit" size="lg" className="mt-6 w-full">
                     立即報名
                   </Button>
-                  <p className="mt-3 text-center text-xs text-ink/45">
+                  <p className="mt-3 text-center text-xs text-gray-400">
                     提交即表示同意我們以電郵與你聯絡課程事宜。
                   </p>
                 </form>
